@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus | Employee Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <main class="container">
+        <header>
+            <div class="logo">
+                <i class="ri-pulse-line"></i>
+                <h1>Nexus<span>HR</span></h1>
+            </div>
+            <p>Employee Compensation Management</p>
+        </header>
+
+        <section class="dashboard">
+            <!-- Left Side: Form -->
+            <div class="glass-panel form-panel">
+                <div class="panel-header">
+                    <h2 id="form-title">Add Employee</h2>
+                    <button id="cancel-edit-btn" class="icon-btn hidden" title="Cancel Edit">
+                        <i class="ri-close-line"></i>
+                    </button>
+                </div>
+                
+                <form id="employee-form">
+                    <input type="hidden" id="emp-id">
+                    
+                    <div class="input-group">
+                        <label for="emp-name"><i class="ri-user-line"></i> Employee Name</label>
+                        <input type="text" id="emp-name" placeholder="E.g. Jane Doe" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="emp-salary"><i class="ri-money-dollar-circle-line"></i> Salary</label>
+                        <input type="number" id="emp-salary" placeholder="E.g. 75000" min="0" step="0.01" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="emp-department"><i class="ri-building-line"></i> Department</label>
+                        <select id="emp-department" required>
+                            <option value="" disabled selected>Select a Department</option>
+                            <option value="Engineering">Engineering</option>
+                            <option value="Design">Design</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="Sales">Sales</option>
+                            <option value="HR">Human Resources</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Executive">Executive</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="primary-btn" id="submit-btn">
+                        <span>Save Employee</span>
+                        <i class="ri-arrow-right-line"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Right Side: Data -->
+            <div class="glass-panel data-panel">
+                <div class="panel-header">
+                    <h2>Directory</h2>
+                    <div class="search-box">
+                        <i class="ri-search-line"></i>
+                        <input type="text" id="search-input" placeholder="Search employees...">
+                    </div>
+                </div>
+
+                <div class="employee-grid" id="employee-list">
+                    <!-- Cards will be injected here by JS -->
+                    <div class="loading-state">
+                        <div class="spinner"></div>
+                        <p>Loading directory...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i id="toast-icon" class="ri-checkbox-circle-line"></i>
+        <span id="toast-msg">Operation successful</span>
+    </div>
+
+    <!-- Chat Widget -->
+    <div id="chat-widget" class="chat-widget">
+        <div class="chat-header">
+            <h3><i class="ri-robot-2-line"></i> Nexus Assistant</h3>
+            <button id="close-chat-btn" class="icon-btn"><i class="ri-close-line"></i></button>
+        </div>
+        <div id="chat-messages" class="chat-messages">
+            <div class="message bot-message">
+                Hello! Ask me anything about the employees, their salaries, or departments.
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Ask a question...">
+            <button id="send-chat-btn" class="primary-btn"><i class="ri-send-plane-fill"></i></button>
+        </div>
+    </div>
+    
+    <button id="chat-fab" class="chat-fab">
+        <i class="ri-message-3-line"></i>
+    </button>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
